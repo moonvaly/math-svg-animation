@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>加法练习 · 小学算术动画</title>
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/practice.css">
+</head>
+<body>
+  <div class="scene-page">
+    <h1 class="scene-title">➕ 加法练习</h1>
+
+    <svg id="canvas" class="svg-canvas" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+      <!-- 内容由 practice.js 动态生成 -->
+    </svg>
+
+    <div id="desc" class="step-desc">准备好了吗？点击开始！</div>
+
+    <div class="controls">
+      <button id="btn-skip"    class="btn btn-skip"    disabled>跳过</button>
+      <span   id="indicator"  class="step-indicator"></span>
+      <button id="btn-start"  class="btn btn-start">开始练习 ▶</button>
+      <button id="btn-restart" class="btn btn-reset"  disabled>重新开始</button>
+    </div>
+
+    <div class="practice-footer">
+      <span id="score">⭐ 0</span>
+      <button id="btn-mute" class="btn-icon" title="静音">🔊</button>
+    </div>
+
+    <p style="text-align:center;margin-top:-8px;">
+      <a href="index.html" style="color:#aaa;font-size:14px;">← 看演示</a>
+      &nbsp;&nbsp;
+      <a href="../../index.html" style="color:#aaa;font-size:14px;">← 返回首页</a>
+    </p>
+  </div>
+
+  <script src="../../lib/anime.min.js"></script>
+  <script type="module" src="practice.js"></script>
+</body>
+</html>

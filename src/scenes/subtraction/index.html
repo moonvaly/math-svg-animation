@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>减法分离 · 小学算术动画</title>
+  <link rel="stylesheet" href="../../css/common.css">
+</head>
+<body>
+  <div class="scene-page">
+    <h1 class="scene-title">➖ 减法分离 —— 拿走一些，还剩多少？</h1>
+
+    <svg id="canvas" class="svg-canvas" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+    </svg>
+
+    <div id="desc" class="step-desc">我们来学习减法：从一堆苹果里拿走一些，看看还剩多少！</div>
+
+    <div class="controls">
+      <button id="btn-prev"  class="btn btn-prev"  disabled>← 上一步</button>
+      <span   id="indicator" class="step-indicator"></span>
+      <button id="btn-next"  class="btn btn-next">下一步 →</button>
+      <button id="btn-reset" class="btn btn-reset" disabled>重置</button>
+    </div>
+
+    <p style="text-align:center;margin-top:-8px;">
+      <a href="../../index.html" style="color:#aaa;font-size:14px;">← 返回首页</a>
+    </p>
+  </div>
+
+  <script src="../../lib/anime.min.js"></script>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>

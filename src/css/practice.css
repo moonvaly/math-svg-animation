@@ -1,0 +1,117 @@
+/**
+ * practice.css — 练习模式专用样式
+ *
+ * 补充 common.css，适配练习交互、触屏操作、进度展示。
+ */
+
+/* ── 练习页脚（得分 + 静音） ── */
+.practice-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 6px 0 16px;
+  font-size: 18px;
+  color: #555;
+}
+
+#score {
+  font-weight: bold;
+  color: #FF6B35;
+  font-size: 20px;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* ── 静音按钮 ── */
+.btn-icon {
+  background: none;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.2s;
+}
+.btn-icon:hover { background: #f0f0f0; }
+
+/* ── 练习按钮样式 ── */
+.btn-start  { background: #4ECDC4; color: #fff; font-weight: bold; }
+.btn-start:not(:disabled):hover { background: #3ab5ac; }
+
+.btn-skip   { background: #eee; color: #666; font-size: 14px; }
+.btn-skip:not(:disabled):hover { background: #ddd; }
+
+/* ── 选项题行 ── */
+.choices-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px 0;
+}
+
+/* ── 进度条 ── */
+.progress-bar-wrap {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 8px;
+  height: 8px;
+  background: #EFEFEF;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: #4ECDC4;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* ── 触屏适配 ── */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 52px;
+    min-width: 60px;
+    padding: 14px 28px;
+    font-size: 18px;
+  }
+  .btn-icon {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  .step-desc {
+    font-size: 20px;
+    padding: 10px 16px;
+  }
+}
+
+/* ── 平板横屏 ── */
+@media (max-width: 900px) and (orientation: landscape) {
+  .svg-canvas {
+    height: auto;
+    max-height: 58vh;
+  }
+  .scene-page { padding-top: 8px; }
+}
+
+/* ── 手机竖屏 ── */
+@media (max-width: 600px) {
+  .scene-page { padding: 8px 6px 0; }
+  h1.scene-title { font-size: 17px; margin-bottom: 6px; }
+  .svg-canvas { height: auto; }
+  .controls { gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .practice-footer { gap: 12px; }
+}
+
+/* ── 答题状态指示 ── */
+.step-desc.correct {
+  background: #E8F8F0;
+  color: #27AE60;
+  border-left: 4px solid #2ECC71;
+}
+.step-desc.wrong {
+  background: #FEF0F0;
+  color: #C0392B;
+  border-left: 4px solid #E74C3C;
+}

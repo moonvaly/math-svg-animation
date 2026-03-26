@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小学算术动画</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    body { justify-content: flex-start; }
+
+    /* ── 筛选标签 ── */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 20px;
+      border: 2px solid #E0E0E0;
+      border-radius: 20px;
+      background: #fff;
+      color: #666;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #FF6B35;
+      border-color: #FF6B35;
+      color: #fff;
+    }
+
+    /* ── 年级分区 ── */
+    .grade-section {
+      margin-bottom: 28px;
+    }
+    .grade-section[data-grade] { display: block; }
+    .grade-section.hidden { display: none; }
+
+    .grade-label {
+      font-size: 15px;
+      font-weight: bold;
+      color: #aaa;
+      margin-bottom: 12px;
+      padding-left: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── 场景卡片（覆盖 common.css，加双按钮行） ── */
+    .scene-card {
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px 12px 14px;
+      cursor: default;      /* 卡片本身不再是链接 */
+    }
+    .scene-card .card-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .card-btn {
+      flex: 1;
+      padding: 5px 0;
+      border: none;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .card-btn:active { transform: scale(0.95); }
+    .card-btn.demo  { background: #EEF7FF; color: #45B7D1; }
+    .card-btn.practice { background: #FFF3EE; color: #FF6B35; }
+    .card-btn.demo:hover  { background: #D6EDFF; }
+    .card-btn.practice:hover { background: #FFE4D6; }
+    .card-btn.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    .scene-card.wip {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="index-page">
+    <h1>🔢 小学算术动画</h1>
+    <p class="subtitle">选择场景，可以观看演示或开始练习</p>
+
+    <!-- 年级筛选 -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="1">一年级</button>
+      <button class="filter-btn" data-filter="2">二年级</button>
+    </div>
+
+    <!-- ── 一年级 ── -->
+    <div class="grade-section" data-grade="1">
+      <div class="grade-label">📚 一年级</div>
+      <div class="scene-grid">
+
+        <div class="scene-card">
+          <span class="icon">🔵</span>
+          <span class="name">数数</span>
+          <span class="grade">1年级</span>
+          <div class="card-btns">
+            <a class="card-btn demo"     href="scenes/counting/index.html">看演示</a>
+            <span class="card-btn practice disabled">练习</span>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <span class="icon">➕</span>
+          <span class="name">加法合并</span>
+          <span class="grade">1年级</span>
+          <div class="card-btns">
+            <a class="card-btn demo"     href="scenes/addition/index.html">看演示</a>
+            <a class="card-btn practice" href="scenes/addition/practice.html">练习</a>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <span class="icon">➖</span>
+          <span class="name">减法分离</span>
+          <span class="grade">1年级</span>
+          <div class="card-btns">
+            <a class="card-btn demo"     href="scenes/subtraction/index.html">看演示</a>
+            <span class="card-btn practice disabled">练习</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── 二年级 ── -->
+    <div class="grade-section" data-grade="2">
+      <div class="grade-label">📚 二年级</div>
+      <div class="scene-grid">
+
+        <div class="scene-card">
+          <span class="icon">🔢</span>
+          <span class="name">进位加法</span>
+          <span class="grade">2年级</span>
+          <div class="card-btns">
+            <a class="card-btn demo"     href="scenes/carry-borrow/carry/index.html">看演示</a>
+            <span class="card-btn practice disabled">练习</span>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <span class="icon">🔣</span>
+          <span class="name">借位减法</span>
+          <span class="grade">2年级</span>
+          <div class="card-btns">
+            <a class="card-btn demo"     href="scenes/carry-borrow/borrow/index.html">看演示</a>
+            <span class="card-btn practice disabled">练习</span>
+          </div>
+        </div>
+
+        <!-- 待开发 -->
+        <div class="scene-card wip">
+          <span class="icon">📐</span>
+          <span class="name">竖式加法</span>
+          <span class="grade">2年级 · 开发中</span>
+          <div class="card-btns">
+            <span class="card-btn demo disabled">看演示</span>
+            <span class="card-btn practice disabled">练习</span>
+          </div>
+        </div>
+
+        <div class="scene-card wip">
+          <span class="icon">✖️</span>
+          <span class="name">乘法阵列</span>
+          <span class="grade">2年级 · 开发中</span>
+          <div class="card-btns">
+            <span class="card-btn demo disabled">看演示</span>
+            <span class="card-btn practice disabled">练习</span>
+          </div>
+        </div>
+
+        <div class="scene-card wip">
+          <span class="icon">➗</span>
+          <span class="name">除法分组</span>
+          <span class="grade">2年级 · 开发中</span>
+          <div class="card-btns">
+            <span class="card-btn demo disabled">看演示</span>
+            <span class="card-btn practice disabled">练习</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ── 年级筛选 ──
+    const filterBtns  = document.querySelectorAll('.filter-btn');
+    const gradeSects  = document.querySelectorAll('.grade-section[data-grade]');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const f = btn.dataset.filter;
+        gradeSects.forEach(s => {
+          if (f === 'all' || s.dataset.grade === f) {
+            s.classList.remove('hidden');
+          } else {
+            s.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

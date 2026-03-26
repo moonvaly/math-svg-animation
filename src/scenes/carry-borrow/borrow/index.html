@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>借位减法 · 小学算术动画</title>
+  <link rel="stylesheet" href="../../../css/common.css">
+</head>
+<body>
+  <div class="scene-page">
+    <h1 class="scene-title">🔣 借位减法 —— 个位不够减，向十位借一</h1>
+
+    <svg id="canvas" class="svg-canvas" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+      <!-- 分隔线 -->
+      <line x1="400" y1="40" x2="400" y2="460" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="200" y="36" text-anchor="middle" font-size="18" fill="#bbb" font-family="inherit">十 位</text>
+      <text x="600" y="36" text-anchor="middle" font-size="18" fill="#bbb" font-family="inherit">个 位</text>
+    </svg>
+
+    <div id="desc" class="step-desc">13 - 5 = ？ 当个位不够减，就要向十位借一！</div>
+
+    <div class="controls">
+      <button id="btn-prev"  class="btn btn-prev"  disabled>← 上一步</button>
+      <span   id="indicator" class="step-indicator"></span>
+      <button id="btn-next"  class="btn btn-next">下一步 →</button>
+      <button id="btn-reset" class="btn btn-reset" disabled>重置</button>
+    </div>
+    <p style="text-align:center;margin-top:-8px;">
+      <a href="../../../index.html" style="color:#aaa;font-size:14px;">← 返回首页</a>
+    </p>
+  </div>
+
+  <script src="../../../lib/anime.min.js"></script>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>

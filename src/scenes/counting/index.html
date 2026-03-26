@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数数 · 小学算术动画</title>
+  <link rel="stylesheet" href="../../css/common.css">
+</head>
+<body>
+  <div class="scene-page">
+    <h1 class="scene-title">🔵 数数 —— 1 到 10</h1>
+
+    <!-- SVG 画布 -->
+    <svg id="canvas" class="svg-canvas" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+      <!-- 背景标题 -->
+      <text x="400" y="50" text-anchor="middle" font-size="22" fill="#bbb" font-family="inherit">
+        点击「下一步」，小圆点一个一个出现
+      </text>
+      <!-- 点将由 JS 动态插入 -->
+    </svg>
+
+    <div id="desc" class="step-desc">准备好了吗？点击「下一步」开始！</div>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+      <button id="btn-prev"  class="btn btn-prev"  disabled>← 上一步</button>
+      <span   id="indicator" class="step-indicator"></span>
+      <button id="btn-next"  class="btn btn-next">下一步 →</button>
+      <button id="btn-reset" class="btn btn-reset" disabled>重置</button>
+    </div>
+
+    <p style="text-align:center;margin-top:-8px;">
+      <a href="../../index.html" style="color:#aaa;font-size:14px;">← 返回首页</a>
+    </p>
+  </div>
+
+  <script src="../../lib/anime.min.js"></script>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>
